@@ -1,0 +1,33 @@
+# Local Python caches and environments; create environments outside this tree.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# Editor and OS files.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Save all generated output outside the checkout.
+*.log
+
+# Local credentials and research artefacts
+.env
+.env.*
+*.pem
+*.key
+*.las
+*.pth
+*.pt
+*.npy
+*.npz
+*.ckpt
+*.parquet
+*.csv
+*.zip
+*.pkl

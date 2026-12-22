@@ -1,0 +1,14 @@
+{
+  "description": "Synthetic measured depths for Supplementary Figure S7, relative to the initial pick.",
+  "synthetic_only": true,
+  "fixed_neighbours_m": [
+    -2.5,
+    2.5
+  ],
+  "reference_contacts_m": [
+    -1.875,
+    0,
+    2.625
+  ],
+  "sampling_pitch_m": 0.125
+}

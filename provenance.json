@@ -1,0 +1,146 @@
+{
+  "scope": "Synthetic examples for ordered stratigraphic contact placement. All inputs and model coefficients supplied by the examples are artificial.",
+  "prior_components": {
+    "synthetic_rehearsal.py": {
+      "source": "v2.0 synthetic contract",
+      "relative_name": "contracts/synthetic_rehearsal.py",
+      "sha256": "05a0b6892838050b476a1fb1f8473c43d5d0e79196bcf694409e9b24eb9e9b11"
+    },
+    "test_synthetic_rehearsal.py": {
+      "source": "v2.0 synthetic contract",
+      "relative_name": "contracts/test_synthetic_rehearsal.py",
+      "sha256": "b0a8da32d311b2d368165e930735b9b275ab9b507a61ef6d0317ba8e0023502a"
+    },
+    "example_result.json": {
+      "source": "v2.0 synthetic contract",
+      "relative_name": "contracts/example_result.json",
+      "sha256": "40cbb3a86b65aa866a8c945cd6491d0efffc68d34137a9ef4324cfc1ba9c579e"
+    },
+    "implementation/decision.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/decision.py",
+      "sha256": "dc15e59269fb811167681def4e4c17bb771bef4c46fe67f031a3ce7adb9fa76f"
+    },
+    "implementation/metrics.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/metrics.py",
+      "sha256": "e306fbd0199c0fc3d3d5895ca8111f2deee7a20cae263b96e556ad6a02773fa6"
+    },
+    "implementation/interfaces.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/interfaces.py",
+      "sha256": "444295eaf78de13514da2edc7a07c0f11458479bab7e4c369dc381ab7ab44ffb"
+    },
+    "implementation/thin.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/thin.py",
+      "sha256": "2bb598870eaf319d637c330de4694b4803fb6fed21ae2f3a23e182a689543948"
+    },
+    "implementation/_asrf_decode.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/_asrf_decode.py",
+      "sha256": "34ba4445155f1d638314d4708385f03a2d81f9327e2f3797293a38f30049a13a"
+    },
+    "implementation/_contact_geometry.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/_contact_geometry.py",
+      "sha256": "aeb668610f72df7b912a394092cae8e881143b3651f69d731e2e50c57081c46b"
+    },
+    "implementation/_contact_features.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/_contact_features.py",
+      "sha256": "30d06d2ede835d983493074ab20b2765c2aa4d17014d17d446bdf7dda7eeefc5"
+    },
+    "implementation/feature_assembly.py": {
+      "source": "v2.0 numerical implementation",
+      "relative_name": "cageo/_contact_model.py",
+      "original_sha256": "9cb719b2efd775affe06df9bf428f709761758d52ef891e54a4a33f984cf92b7",
+      "change": "Retained Group and build. Removed tensor imports, neural network and batching.",
+      "sha256": "076ff43eb83c5191376545efc239e3994ed5ffc7ef0469b4ae92bbe0b346be5b"
+    },
+    "competition.py": {
+      "source": "earlier synthetic examples",
+      "relative_name": "competition.py",
+      "sha256": "31f1253a7b187917787d3398ed2be9319835545fcc556ed3769ac9de8e584148"
+    },
+    "test_competition.py": {
+      "source": "earlier synthetic examples",
+      "relative_name": "test_competition.py",
+      "sha256": "8760fc8707faedb74593e0559fd23d1a1957263193050ef0305a9198cb23c800"
+    },
+    "test_mechanism.py": {
+      "source": "earlier synthetic examples",
+      "relative_name": "test_mechanism.py",
+      "sha256": "2828d890a3a72c3d3eef3b3489fc77fe0bd61e30a0856c5e554fb5fcb193edd1"
+    },
+    "mechanism.py": {
+      "source": "earlier synthetic examples",
+      "relative_name": "mechanism.py",
+      "sha256": "4cac58393c035dc6f364d2a3d3dbc86d3e58c5bdf0bfb7b690731997d9b8723c"
+    },
+    "readout.py": {
+      "source": "earlier synthetic examples",
+      "relative_name": "readout.py",
+      "sha256": "3e9dae234ac0a490bf2f91333a76a4a98e3b3042e9ba2e7161f63311cbbeca6f"
+    },
+    "example.json": {
+      "source": "earlier synthetic examples",
+      "relative_name": "example.json",
+      "sha256": "f609860b81c42d6e8a368399c51f0fdf4c98f466f4fecc0c29f2cca19242acb8"
+    },
+    "geometry.json": {
+      "source": "earlier synthetic examples",
+      "relative_name": "geometry.json",
+      "original_sha256": "8e63d652e006da2cfe24aae6e23355a82979df0d387c99c4b1fa72596236e25e",
+      "change": "Updated the figure reference only.",
+      "sha256": "9809dae9a07e6445dcb047699898af6732be8c589779dda23f5921d5ce8e5a33"
+    },
+    "run_example.py": {
+      "source": "earlier synthetic examples",
+      "relative_name": "run_example.py",
+      "original_sha256": "9e3627cee9fa7168b5e10d5c1d68022eb4cb05e40771e56f38715e9c9078b008",
+      "change": "Kept the input loader and removed the obsolete drawing routine.",
+      "sha256": "f53e6f699e9432606786de0b6ce6fd2d14a625d2000986f09d8c21b1fff41882"
+    },
+    "implementation/features.py": {
+      "source": "features.py",
+      "original_sha256": "2352cfe6b53391361918c6712bf07b821c53e0b023a1005953870935d9502e43",
+      "change": "Identical transformation. The example uses only invented curves.",
+      "sha256": "2352cfe6b53391361918c6712bf07b821c53e0b023a1005953870935d9502e43"
+    },
+    "implementation/_asrf_model.py": {
+      "source": "_asrf_model.py",
+      "original_sha256": "a2dec10d4ce18c9ccd2f9b424ac8c5d59bccb3bb93007280425fb8b8192311c8",
+      "change": "Header wording updated. All three class definitions match the pinned upstream source.",
+      "sha256": "e4458c0ae2eafbf88eca8a27324127872f696b2b0aa1a464e7f94372648c8e55"
+    },
+    "implementation/contact_head.py": {
+      "source": "_contact_model.py",
+      "original_sha256": "9cb719b2efd775affe06df9bf428f709761758d52ef891e54a4a33f984cf92b7",
+      "change": "Extracted ContactHead and batch. Shared feature construction is in feature_assembly.py.",
+      "sha256": "e1c317c45436c2921fce849d18a96c611b8d7805f2bd95a01e5212b55da2f1e6"
+    },
+    "implementation/site_ranking.py": {
+      "source": "pairing.py",
+      "original_sha256": "75f71f92167d6f7eb9252b6cb65ca9251f889ed8a3445a5634db782b30d39333",
+      "change": "Extracted group_key and neutral_plans. No plan loader. The input list and quotas are artificial.",
+      "sha256": "132a562e03cf9a6fe9284417a85f3204a86e2604c38576e810107b8a1d7b7161"
+    }
+  },
+  "version": "0.3.0",
+  "upstream_ASRF": {
+    "commit": "9623f1e8d9a1171333a4eeb65d190997b6c44a95",
+    "source": "https://github.com/yiskw713/asrf",
+    "sha256": {
+      "LICENSE": "ae095eb7baab15cb4b73a336808bc7ea9f7e43e67773592825fad7e8d0fca29b",
+      "libs/models/tcn.py": "50afd0709b75d9101439c5e7161de7d65598b162c03f75f2d293bedf4854aa4e",
+      "libs/postprocess.py": "5af658afa93c6ea6eea229fb31fb44c546206b8e28ad9056427d5ff726d3a2d5"
+    },
+    "licence_file": "third_party/ASRF_LICENSE.txt"
+  },
+  "local_examples": {
+    "forward_example.py": "Artificial curves, prescribed coefficients, identity scaling, masked inference and separate synthetic matching. No training or checkpoint loading.",
+    "site_example.py": "A synthetic quota and a validated score-free input schema for the extracted ranker.",
+    "cross_tolerance.py": "All values written by hand. Fixed finite support, unconditional posterior and support-normalized boundary responses; 0.25/0.50/1.00 m decision radii crossed with three scoring tolerances. No fitting, field data, checkpoint or P11 reproduction."
+  }
+}

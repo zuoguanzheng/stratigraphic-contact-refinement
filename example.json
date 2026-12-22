@@ -1,0 +1,29 @@
+{
+  "kind": "Synthetic arithmetic illustration only. No well, prediction, or label data.",
+  "step_m": 0.125,
+  "support_rows": [
+    -12,
+    12
+  ],
+  "legal_rows": [
+    -8,
+    8
+  ],
+  "move_required": true,
+  "half_width_m": 0.5,
+  "no_match": 0.11,
+  "point_mass": {
+    "0": 0.02,
+    "1": 0.045,
+    "2": 0.07,
+    "3": 0.09,
+    "4": 0.12,
+    "5": 0.1,
+    "6": 0.08,
+    "7": 0.04,
+    "8": 0.02,
+    "-8": 0.045,
+    "-7": 0.24,
+    "-6": 0.02
+  }
+}
