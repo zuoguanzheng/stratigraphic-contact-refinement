@@ -1,14 +1,26 @@
-# Stratigraphic contact refinement
+# Automated stratigraphic subdivision from well logs
 
-**Version 0.3.0** · [MIT licence](LICENSE) · [Tutorial](TUTORIAL.md) · [Inputs and outputs](USER_GUIDE.md) · [Methods and code](METHOD_MAP.md)
+**Version 0.4.0** · [MIT licence](LICENSE) · [Tutorial](TUTORIAL.md) · [Inputs and outputs](USER_GUIDE.md) · [Methods and code](METHOD_MAP.md)
 
-Companion software for *Tolerance-aware placement of ordered stratigraphic contacts from well logs*.
+Companion software for *Automated stratigraphic subdivision from multichannel well logs with constraints on unit order*.
 
-Which depth should separate two adjacent units when several positions are plausible? The examples distinguish the depths at which a reference contact may lie from the depths at which the predicted sequence permits a pick. A reference depth outside a movement limit can still contribute to the score of a nearby legal centre.
+How does moving one contact change the intervals assigned to its two neighbouring units? Follow [one synthetic well](WHOLE_WELL.md) from eight log curves to eight ordered units. Inspect the seven contacts, compare alternative picks and see what happens when both ends of a thin unit move together.
 
-The program compares the posterior mode (MAP), posterior window mass (WIN), a window over boundary scores (BOX) and a direct hit score (HIT). It rebuilds the ordered sequence and matches contacts one-to-one. The [cross-tolerance example](CROSS_TOLERANCE.md) changes the decision radius independently of the scoring tolerance, using one fixed distribution.
+The [offline report](WHOLE_WELL.md#run-the-example) lets you switch between ten paths and examine contact errors alongside interval lengths. In one path the length of unit U5 is exact even though its top and base are each 1.75 m too deep.
 
-All included inputs are synthetic. The examples check the decision and matching logic on a CPU. No field data, trained parameters, training pipeline or empirical evaluation results are distributed.
+All inputs and model coefficients are artificial. The field data, fitted parameters, training pipeline, historical selection policies and empirical estimates are excluded. The [method map](METHOD_MAP.md) describes the correspondence to the manuscript. The [archived DOI](https://doi.org/10.5281/zenodo.25518514) identifies **v0.3.0** only. That version predates the whole-well example.
+
+## Start with the whole well
+
+Install [the forward dependencies](#optional-numerical-and-neural-examples) in an environment outside this directory. Use that environment's Python from the repository root. Save the report beside the checkout.
+
+~~~sh
+python -I -B run.py well-check
+python -I -B run.py well-report > ../well.html
+python -I -B run.py whole-well | python -I -B -S check_whole_well.py
+~~~
+
+Open `well.html` in a browser. Use the language button for English or Chinese. For Windows PowerShell 5.1 use the [explicit UTF-8 export](WHOLE_WELL.md#run-the-example). The independent check reads JSON from standard input and uses only the Python standard library.
 
 ## Try it in under a minute
 
@@ -30,7 +42,7 @@ python -I -B -S run.py sites
 python -I -B -S run.py trace
 ~~~
 
-The scripts read only supplied files and write results to the terminal. Keep saved output, caches and environments outside the checkout. All commands check the exact inventory and digests first. A new file or a changed file stops the command. The check ignores the top-level Git metadata. Digests detect changes to the local files. The independent inventory entry point is `python -I -B -S tools/verify_release.py`.
+The scripts read only supplied files and write results to the terminal. Keep saved output, caches and environments outside the checkout. Every `run.py` command checks the exact inventory and digests first. A new file or a changed file stops the command. The check ignores the top-level Git metadata. Digests detect changes to the local files. The independent inventory entry point is `python -I -B -S tools/verify_release.py`.
 
 | Command | Expected observation |
 |---|---|
@@ -40,7 +52,7 @@ The scripts read only supplied files and write results to the terminal. Keep sav
 | `tolerance` | WIN and BOX each use three decision radii and three scoring tolerances. The 1 m decision windows can reach the edge of the supplied support. |
 | `trace` | The separate irregular-grid exercise has 15 paths per rule and three selected sites in total per rule. Its one-third allocation differs from `sites`. |
 
-The section 6.1 competition example in `demo` gives expected matched F1 of 0.500 and 0.875. It deliberately omits the displacement and unique-target constraints. See the [worked tutorial](TUTORIAL.md) for the calculations and [method map](METHOD_MAP.md) for the correspondence with the article.
+The matching competition example in Supplement S23 (legacy `demo` key `matching_example_6_1`) gives expected matched F1 of 0.500 and 0.875. It deliberately omits the displacement and unique-target constraints. See the [worked tutorial](TUTORIAL.md) for the calculations and [method map](METHOD_MAP.md) for the correspondence with the article.
 
 ## Optional numerical and neural examples
 
@@ -67,9 +79,7 @@ The forward pass uses pandas and PyTorch on one CPU thread. No GPU, optimiser, p
 
 ## What can be reproduced
 
-The software covers the placement logic, candidate construction, order checks, matching, thin-interval guard, a score-independent ranking procedure and an illustrative neural forward pass. The real coefficients, fitting records, field logs, interpretations, per-site historical plans, bootstrap draws and multistage production workflow are absent. No command reconstructs the empirical tables or confidence intervals. The [method map](METHOD_MAP.md) explains what can be checked independently.
-
-
+The software covers the placement logic, candidate construction, order checks, matching, thin-interval guard, a score-independent ranking procedure and two illustrative neural examples, including selective updates and interval reconstruction in one synthetic well. The real coefficients, fitting records, field logs, interpretations, per-site historical plans, bootstrap draws and multistage production workflow are absent. No command reconstructs the empirical tables or confidence intervals. The [method map](METHOD_MAP.md) explains what can be checked independently.
 
 The [input guide](notes/features.md) describes the 40 network channels. The [contact feature specification](FEATURES.md) describes all 174 position-head inputs. The [forward walkthrough](FORWARD.md) explains the optional network example. The [provenance record](provenance.json) identifies the components used.
 

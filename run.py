@@ -55,7 +55,8 @@ def example():
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("command", choices=["verify", "demo", "test", "trace", "sites",
-                                       "implementation", "forward", "tolerance"])
+                                       "implementation", "forward", "tolerance",
+                                       "whole-well", "well-check", "well-report"])
     args = p.parse_args()
     summary = verify()
     if args.command == "test":
@@ -73,15 +74,27 @@ def main():
     if args.command == "tolerance":
         from cross_tolerance import example as tolerance_example
         summary = tolerance_example()
-    if args.command == "forward":
+    if args.command in ("forward", "whole-well", "well-check", "well-report"):
         try:
             import torch
-            from forward_example import exercise
+            if args.command == "forward":
+                from forward_example import exercise
+            else:
+                from whole_well import exercise
         except ModuleNotFoundError as exc:
             raise SystemExit("Missing dependency " + str(exc.name) +
                              ". Install requirements-forward.txt in the optional environment.") from exc
         torch.set_num_threads(1)
+        if args.command == "well-check":
+            import well_checks
+            suite = unittest.defaultTestLoader.loadTestsFromModule(well_checks)
+            check(suite.countTestCases() == 11, "Unexpected whole-well test inventory")
+            return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
         summary = exercise()
+        if args.command == "well-report":
+            from well_report import html
+            print(html(summary))
+            return 0
     if args.command == "implementation":
         try:
             from numerical_check import exercise

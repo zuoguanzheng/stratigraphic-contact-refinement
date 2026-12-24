@@ -2,7 +2,7 @@
 
 ## Pick a calculation
 
-Use the [installation commands](README.md) from a clean checkout. The entry point takes one command name and no data paths. `-I` isolates Python from the user site and Python environment variables, `-B` suppresses bytecode writes and `-S` omits site packages. Omit `-S` for the two optional commands. Use `python -I -B -S run.py --help` to list commands.
+Use the [installation commands](README.md) from a clean checkout. The entry point takes one command name and no data paths. `-I` isolates Python from the user site and Python environment variables, `-B` suppresses bytecode writes and `-S` omits site packages. Omit `-S` for `implementation`, `forward`, `whole-well`, `well-check` and `well-report`. Use `python -I -B -S run.py --help` to list commands.
 
 | Question | Command | Input supplied by the example | Output to inspect |
 |---|---|---|---|
@@ -14,6 +14,11 @@ Use the [installation commands](README.md) from a clean checkout. The entry poin
 | How does the irregular-grid example handle ties and failures? | `trace` | Fixed rational evidence | `well_seeds` and the per-arm action ledger |
 | Does the floating-point path agree with the rational reference? | `implementation` | Regular artificial signals and scores | `reconstructed_paths_compared` and `one_edited_example` |
 | Can the architecture produce trajectories from curves? | `forward` | Invented observations and fixed artificial coefficients | `records`, including legal menus, probabilities, objectives, rows and whole-path matches |
+| How does subdivision change through two passes? | `whole-well` | Eight synthetic curves and prescribed coefficients | `audit.selective_rounds`, `arms` and `reference.intervals` |
+| Do the whole-well decisions agree with the fixture? | `well-check` | Fixed synthetic expectations and behavioural checks | Eleven tests |
+| Can I inspect individual picks and layers? | `well-report` | Same single-well calculation | Self-contained HTML with ten paths, in English and Chinese |
+
+See [the whole-well walkthrough](WHOLE_WELL.md) for exporting the page and checking the JSON independently. The key `matching_example_6_1` in `demo` retains the name used by older software releases. Its worked example now appears in Supplement S23.
 
 ## Read a forward record
 
@@ -25,10 +30,10 @@ Under `matching`, entries of `truth` contain a run number, two directed class co
 
 The exact examples use CPython 3.10 or later. The optional implementation and neural checks were exercised on Windows x64 with CPython 3.10. The numerical layer uses NumPy 1.26.4 and SciPy 1.15.3. The additional forward layer uses pandas 2.3.3 and PyTorch 2.11.0 on CPU. The [tested environment](environment-windows.txt) records the installed package versions for that run. It is a platform-specific inventory. Use the two short requirements files for installation. Binary wheels may differ across platforms.
 
-The exact examples need only a CPU and the Python standard library. The largest example runs three 48-row sequences, one at a time, using a single CPU thread for PyTorch. Reserve disk space for the numerical libraries and PyTorch, which are much larger than the example. No training hardware or network service is required at runtime. The examples are deliberately small and do not benchmark deployment cost.
+The exact examples need only a CPU and the Python standard library. The `forward` command processes three 48-row sequences separately. The whole-well example uses a single 172-row profile. Both use one PyTorch CPU thread. Reserve disk space for the numerical libraries and PyTorch, which are much larger than the example. No training hardware or network service is required at runtime. The examples are deliberately small and do not benchmark deployment cost.
 
 ## Failures
 
-Success returns exit status zero. Except for `test` and help, stdout contains JSON. A nonzero status indicates an invalid command, changed checkout, missing dependency, failed assertion or numerical mismatch. A list of unexpected or missing files can be diagnosed by comparing the folder to `manifest.json`. Check for local caches first. Restore a verified copy if a tracked file differs. Keep the environment and redirected output outside the checkout. Do not edit the manifest to clear a failure.
+Success returns exit status zero. The `test` and `well-check` commands send test summaries to stderr. The `well-report` command emits HTML. Other calculations emit JSON. A nonzero status indicates an invalid command, changed checkout, missing dependency, failed assertion or numerical mismatch. A list of unexpected or missing files can be diagnosed by comparing the folder to `manifest.json`. Check for local caches first. Restore a verified copy if a tracked file differs. Keep the environment and redirected output outside the checkout. Do not edit the manifest to clear a failure.
 
-If an optional import fails, check the interpreter and its installed packages with `python -I -B -m pip check`. For `forward`, use the environment containing `requirements-forward.txt`. For mismatched results, record the command, package versions, operating system and first failing condition. Retain the original input files.
+If an optional import fails, check the interpreter and its installed packages with `python -I -B -m pip check`. For `forward` and the three whole-well commands, use the environment containing `requirements-forward.txt`. For mismatched results, record the command, package versions, operating system and first failing condition. Retain the original input files.

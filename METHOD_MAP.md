@@ -1,23 +1,23 @@
-# What the repository verifies
+# From the paper to the code
 
-The article studies a fixed sequence of named contacts. A change in location can change both a tolerance hit and the lengths of two neighbouring units. The software separates the choice of a site, the choice of a depth and the assignment of whole-well matches.
+*Automated stratigraphic subdivision from multichannel well logs with constraints on unit order* asks where adjacent units should meet and how a changed boundary affects the rest of the well. Begin with [one complete synthetic profile](WHOLE_WELL.md). Each row below distinguishes an executable calculation from the field evidence reported in the article.
 
-| Article location | Code and example | Limit of reproduction |
+| Manuscript location | Calculation and source | What the reader can check |
 |---|---|---|
-| Sections 2.1–2.2 and S4 | [Curves](implementation/features.py), [ASRF](implementation/_asrf_model.py), [decoder](implementation/_asrf_decode.py), `forward` | Invented signals and quality category. All model coefficients are assigned by the example. |
-| Sections 3.1–3.2 and S4.5 | [Geometry](implementation/_contact_geometry.py), [features](implementation/feature_assembly.py), [heads](implementation/contact_head.py), `forward` | Same class definitions and feature operations. No learnt centres, spreads or trained parameters. |
-| Section 3.3 and Fig. S7 | [Readout](readout.py), [independent sweep](mechanism.py), `demo` | Reproduces a synthetic numerical example. The local score is model-conditional. |
-| Sections 3.4, 4.1 and S11 | [Archived ranker](implementation/site_ranking.py), [four rules](implementation/decision.py), `sites` and `forward` | Uses an invented quota and catalogue. Historical site lists and the optional numerical near-tie exception are absent. |
-| Sections 3.4, 4.2 and S4.6 | [Event extraction and assignment](implementation/interfaces.py), [count audit](implementation/metrics.py), `implementation` | Runs matching and checks maximum cardinality. No field bootstrap intervals are recomputed. |
-| Section 4.3 and S20 | [Adjacent lengths](mechanism.py), `demo` | Synthetic fixed-neighbour geometry only. No true stratigraphic thickness is inferred. |
-| Section 4.4 and S17 | [Guard](implementation/thin.py), `implementation` and `forward` | Terminal guard on artificial paths. The multistage workflow and its selection policy are absent. |
-| Section 6.1 | [Competition](competition.py), `demo` | Exact expectations for a two-reference counterexample. |
-| Table 2, Fig. 6a,b and Tables S8–S9 | Outside this repository | Fitted models, original inputs, choices and paired resamples are not distributed. The accompanying article reports the historical evidence. |
-| Sections 4.5, 5.3, Table 3 and S21 | [Frozen WIN/BOX radius sweep](cross_tolerance.py), `tolerance` | Entirely artificial fixed scores; 1 m windows clip to frozen support. No empirical cross-tolerance scores. |
-| Sections 5.4–5.5, Tables 4–5 and S22 | Outside this repository | No field adjacent-interval, full-workflow or P11 reproduction. |
+| Sections 2.1–2.2 and S4.1–S4.2 | [Artificial channels](whole_well.py) and [input features](implementation/features.py) | Eight curves become 40 network channels. The observations and unit names are invented. Field logs, preprocessing records and well rosters are excluded. |
+| Sections 3.1–3.2, Figs. 3–4 and S4.3–S4.5 | [ASRF](implementation/_asrf_model.py), [decoding](implementation/_asrf_decode.py), [geometry](implementation/_contact_geometry.py), [features](implementation/feature_assembly.py) and [heads](implementation/contact_head.py) | `forward` and `whole-well` run the network with prescribed coefficients. Inspect the decoded order, admissible depths, 174 head inputs and local scores. Fitted parameters and training are outside the examples. |
+| Section 3.3, Algorithm 1, Fig. 5 and Fig. S7 | [Decision rules](implementation/decision.py), [readout](readout.py) and [independent arithmetic](mechanism.py) | `demo` reproduces the local calculation in Fig. S7. `whole-well` shows why a row outside the movement limit can still affect the window score. The field example in Fig. 5 is not distributed. |
+| Sections 3.4, 4.2 and S4.6 | [Reconstruction](implementation/decision.py), [assignment](implementation/interfaces.py) and [counts](implementation/metrics.py) | Rebuild an ordered path, match directed contacts one-to-one and compute F1. `implementation` also checks maximum cardinality. Well-level resampling requires the original paired outputs. |
+| Sections 4.1, 5.1–5.2, Table 2 and S8–S10, S17, S22 | [Two-pass example](whole_well.py) and [terminal guard](implementation/thin.py) | Trace a changing set of candidates and returns to the original picks. The quotas and ranking in this teaching example are artificial. Historical full workflows, including the exploratory variants and P11, cannot be recovered from these files. |
+| Sections 4.3, 5.5, 6.1, Fig. 7, Table 5 and S20.1, S23 | [Interval lengths](whole_well.py) and [fixed-neighbour example](mechanism.py) | `whole-well` measures all six bounded intervals after simultaneous edits. `demo` holds the neighbouring boundaries fixed. These denominators answer different questions. Both use along-hole measured depth. |
+| Sections 4.4, 5.3, Fig. 6, Table 3 and S11 | [Ranking](implementation/site_ranking.py), [site example](site_example.py) and [four rules](implementation/decision.py) | `sites` uses an invented quota with the score-independent ranker. `whole-well` moves the same five eligible contacts under all four rules. Historical site lists and the optional numerical near-tie exception are absent. |
+| Sections 4.5, 5.4, Table 4 and S21 | [Radius sweep](cross_tolerance.py) | `tolerance` holds artificial scores and their finite support fixed while changing the decision and evaluation radii separately. |
+| Section 5.6 and Fig. 8 | No spatial records | The spatial residuals compare ASRF with selective A0 in field wells. They cannot be inferred from synthetic MAP and WIN paths. |
+| Section 6.2 and S23 | [Competition](competition.py) | The `demo` key `matching_example_6_1` retains its earlier name. It gives exact expectations when two predictions can compete for a match. The single-well example uses unique unit pairs. |
+| Section 6.3 and S19 | No cohort analysis | The synthetic cases do not assess transfer to new wells, calibration, selection bias or field performance. |
 
-## Three different constructed examples
+## Comparing examples
 
-The irregular-grid exercise (`trace`) and regular-grid cross-check (`implementation`) use a separate one-third allocation. The architecture demonstration (`forward`) and its score-free companion (`sites`) instead use the historical ranking algorithm with an invented two-of-three budget. They serve different checks. The local Fig. S7 example has no whole-well selection stage.
+The irregular-grid `trace` and regular-grid `implementation` exercises use a one-third allocation. The shorter `forward` example and `sites` use an invented two-of-three quota. The new `whole-well` example has two separate branches. One forces five edits per rule. The other accepts at most two edits followed by at most one. The latter illustrates how a decision changes later choices and cannot serve as an equal-budget comparison with the first branch.
 
-The examples do not estimate a statistical effect, compare trained predictors, test calibration, demonstrate field safety or validate a new cohort. The four rules agree on the sites to move within each exercise. Only MAP and WIN read the same position posterior. Direction and displacement need not agree.
+Only MAP and WIN share the same position posterior. BOX uses boundary scores and HIT uses a separate direct response. Common sites and legal centres do not force common directions or distances. No synthetic result estimates the performance of a fitted field model.

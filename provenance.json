@@ -1,5 +1,5 @@
 {
-  "scope": "Synthetic examples for ordered stratigraphic contact placement. All inputs and model coefficients supplied by the examples are artificial.",
+  "scope": "Synthetic demonstrations of stratigraphic subdivision, contact placement and interval evaluation. All inputs and model coefficients supplied by the examples are artificial.",
   "prior_components": {
     "synthetic_rehearsal.py": {
       "source": "v2.0 synthetic contract",
@@ -127,7 +127,7 @@
       "sha256": "132a562e03cf9a6fe9284417a85f3204a86e2604c38576e810107b8a1d7b7161"
     }
   },
-  "version": "0.3.0",
+  "version": "0.4.0",
   "upstream_ASRF": {
     "commit": "9623f1e8d9a1171333a4eeb65d190997b6c44a95",
     "source": "https://github.com/yiskw713/asrf",
@@ -141,6 +141,16 @@
   "local_examples": {
     "forward_example.py": "Artificial curves, prescribed coefficients, identity scaling, masked inference and separate synthetic matching. No training or checkpoint loading.",
     "site_example.py": "A synthetic quota and a validated score-free input schema for the extracted ranker.",
-    "cross_tolerance.py": "All values written by hand. Fixed finite support, unconditional posterior and support-normalized boundary responses; 0.25/0.50/1.00 m decision radii crossed with three scoring tolerances. No fitting, field data, checkpoint or P11 reproduction."
+    "cross_tolerance.py": "All values written by hand. Fixed finite support, unconditional posterior and support-normalized boundary responses; 0.25/0.50/1.00 m decision radii crossed with three scoring tolerances. No fitting, field data, checkpoint or P11 reproduction.",
+    "whole_well.py": "One synthetic profile with artificial markers, prescribed network coefficients, seven ordered contacts and a two-pass teaching policy. Evaluation follows prediction.",
+    "whole_well_expected.json": "Fixed synthetic cut rows, hit counts, length errors and complete thin intervals for ten paths.",
+    "well_checks.py": "Eleven tests of the whole-well example, including feature flow, sequencing, selection, matching and protection.",
+    "check_whole_well.py": "Standard-library reconstruction of placement scores, per-pass decisions and interval metrics from the synthetic output.",
+    "well_report.py": "Offline HTML rendering of the synthetic output using well_view.html.",
+    "well_view.html": "Embedded English and Chinese interface for the artificial profile. No remote assets."
+  },
+  "base_revision": {
+    "tag": "v0.3.0",
+    "commit": "5af90298f227c6d39929219023b1c2ad865b3e6b"
   }
 }
