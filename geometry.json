@@ -1,5 +1,5 @@
 {
-  "description": "Synthetic measured depths for Supplementary Figure S7, relative to the initial pick.",
+  "description": "Synthetic measured depths for the worked contact example, relative to the initial pick.",
   "synthetic_only": true,
   "fixed_neighbours_m": [
     -2.5,

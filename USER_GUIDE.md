@@ -18,7 +18,7 @@ Use the [installation commands](README.md) from a clean checkout. The entry poin
 | Do the whole-well decisions agree with the fixture? | `well-check` | Fixed synthetic expectations and behavioural checks | Eleven tests |
 | Can I inspect individual picks and layers? | `well-report` | Same single-well calculation | Self-contained HTML with ten paths, in English and Chinese |
 
-See [the whole-well walkthrough](WHOLE_WELL.md) for exporting the page and checking the JSON independently. The key `matching_example_6_1` in `demo` retains the name used by older software releases. Its worked example now appears in Supplement S23.
+See [the whole-well walkthrough](WHOLE_WELL.md) for exporting the page and checking the JSON independently. The key `matching_example_6_1` in `demo` retains the name used by older software releases. The key `figure_S7` also retains its original name. It contains the two synthetic picks discussed in Section 6.1 and illustrated in the [depth comparison](contact-window.svg).
 
 ## Read a forward record
 

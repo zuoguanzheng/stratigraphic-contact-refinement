@@ -1,14 +1,26 @@
-# Automated stratigraphic subdivision from well logs
+# Stratigraphic subdivision from well logs
 
-**Version 0.4.0** · [MIT licence](LICENSE) · [Tutorial](TUTORIAL.md) · [Inputs and outputs](USER_GUIDE.md) · [Methods and code](METHOD_MAP.md)
+[Whole-well example](WHOLE_WELL.md) · [Tutorial](TUTORIAL.md) · [Inputs and outputs](USER_GUIDE.md) · [Paper to code](METHOD_MAP.md) · [MIT licence](LICENSE)
 
-Companion software for *Automated stratigraphic subdivision from multichannel well logs with constraints on unit order*.
+**Follow a contact from a log response to a stratigraphic pick.** The examples show how moving one boundary changes the two adjoining intervals. Start with an eight-unit synthetic well or compare two depth choices on a single probability grid.
 
-How does moving one contact change the intervals assigned to its two neighbouring units? Follow [one synthetic well](WHOLE_WELL.md) from eight log curves to eight ordered units. Inspect the seven contacts, compare alternative picks and see what happens when both ends of a thin unit move together.
+![The synthetic U5 interval shifts 1.75 m downhole without changing length. Protection restores both contacts within half a metre of their reference depths.](thin-unit.svg)
 
-The [offline report](WHOLE_WELL.md#run-the-example) lets you switch between ten paths and examine contact errors alongside interval lengths. In one path the length of unit U5 is exact even though its top and base are each 1.75 m too deep.
+The reference top and base of U5 are at 514.000 and 515.625 m. The second pass places them at 515.750 and 517.375 m. Checking both boundaries catches an error that a length comparison misses. The guard returns the two picks to 514.250 and 515.500 m.
 
-All inputs and model coefficients are artificial. The field data, fitted parameters, training pipeline, historical selection policies and empirical estimates are excluded. The [method map](METHOD_MAP.md) describes the correspondence to the manuscript. The [archived DOI](https://doi.org/10.5281/zenodo.25518514) identifies **v0.3.0** only. That version predates the whole-well example.
+## Paper and authors
+
+*Automated stratigraphic subdivision from multichannel well logs with order-preserving contact refinement*
+
+Guanzheng Zuo<sup>1,2</sup>, Chengwu Xu<sup>1,2,*</sup>, Hongyu Yu<sup>3</sup> and Zihan Cao<sup>1,2</sup>
+
+1. State Key Laboratory of Continental Shale Oil, Unconventional Oil and Gas Research Institute, Northeast Petroleum University, Daqing 163318, China
+2. Unconventional Oil and Gas Research Institute, Northeast Petroleum University, Daqing 163318, China
+3. Fifth Oil Production Plant, Daqing Oilfield Co. Ltd., Daqing 163513, China
+
+<sup>*</sup> Corresponding author: Chengwu Xu
+
+**Software v0.4.0** includes the [interactive well report](WHOLE_WELL.md#run-the-example) in English and Chinese. The [Zenodo archive for v0.3.0](https://doi.org/10.5281/zenodo.25518514) predates that report. All examples use synthetic inputs and prescribed coefficients. The [method map](METHOD_MAP.md) identifies the calculations readers can check and the field results that require restricted data.
 
 ## Start with the whole well
 
@@ -34,6 +46,10 @@ python -I -B -S run.py test
 
 In the worked example, the point mode is 0.875 m shallower than the origin and the window pick is 0.500 m deeper. The second pick meets the half-metre criterion even though the summed error in the adjoining lengths increases. The tests check these results and the edge cases described below.
 
+![On a synthetic probability grid, MAP selects the tallest bar at −0.875 m and WIN selects a window centred at +0.500 m.](contact-window.svg)
+
+Each shaded window covers nine samples. Its centre changes with the decision rule. The plot uses [the probability grid](example.json) and the reported values from `demo`. The missing 0.110 probability represents no local match.
+
 ## Standard-library commands
 
 ~~~sh
@@ -46,13 +62,13 @@ The scripts read only supplied files and write results to the terminal. Keep sav
 
 | Command | Expected observation |
 |---|---|
-| `demo` | In Fig. S7 the mode selects −0.875 m and the window selects +0.500 m. Their window masses are 0.305 and 0.585. The latter pick meets the half-metre criterion but increases the summed length error from 1.000 to 1.750 m. |
+| `demo` | In the synthetic example the mode selects −0.875 m and the window selects +0.500 m. Their window masses are 0.305 and 0.585. The latter pick meets the half-metre criterion but increases the summed length error from 1.000 to 1.750 m. |
 | `sites` | The ranking rule applied to three invented movable contacts selects SYNTH-A and SYNTH-C under a supplied quota of two. Six locked contacts are ineligible. |
 | `test` | All 34 standard-library tests pass, including quota limits, ties and exclusion of outcome fields. |
 | `tolerance` | WIN and BOX each use three decision radii and three scoring tolerances. The 1 m decision windows can reach the edge of the supplied support. |
 | `trace` | The separate irregular-grid exercise has 15 paths per rule and three selected sites in total per rule. Its one-third allocation differs from `sites`. |
 
-The matching competition example in Supplement S23 (legacy `demo` key `matching_example_6_1`) gives expected matched F1 of 0.500 and 0.875. It deliberately omits the displacement and unique-target constraints. See the [worked tutorial](TUTORIAL.md) for the calculations and [method map](METHOD_MAP.md) for the correspondence with the article.
+The matching competition example (legacy `demo` key `matching_example_6_1`) gives expected matched F1 of 0.500 and 0.875. It deliberately omits the displacement and unique-target constraints. See the [worked tutorial](TUTORIAL.md) for the calculations and [method map](METHOD_MAP.md) for the correspondence with the article.
 
 ## Optional numerical and neural examples
 

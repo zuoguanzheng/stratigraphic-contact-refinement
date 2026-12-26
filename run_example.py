@@ -1,4 +1,4 @@
-"""Load the synthetic probability grid for supplementary Figure S7."""
+"""Load the synthetic probability grid for the worked contact example."""
 import hashlib, json
 from pathlib import Path
 from readout import Contact, exact

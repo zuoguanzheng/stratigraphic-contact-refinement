@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="480" viewBox="0 0 1160 480" role="img" aria-labelledby="title desc"><title id="title">Where does a thin unit begin and end?</title><desc id="desc">Synthetic well. The second pass preserves the length of U5 but places both contacts 1.75 m too deep. The guard restores both within 0.50 m of the reference.</desc>
+<rect width="1160" height="480" rx="14" fill="#f6f9fa"/>
+<text x="40" y="41" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#087d79" text-anchor="start" letter-spacing="1.7">SYNTHETIC WELL     /     TWO-BOUNDARY CHECK</text>
+<text x="40" y="86" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#153448" text-anchor="start" letter-spacing="0">The right length can hide two misplaced contacts</text>
+<text x="40" y="121" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#4e6877" text-anchor="start" letter-spacing="0">Unit U5 is 1.625 m long in both the reference and the second pass. Its position changes.</text>
+<path d="M247 172L247 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="247" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">512</text>
+<path d="M369.857 172L369.857 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="369.857" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">513</text>
+<path d="M492.714 172L492.714 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="492.714" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">514</text>
+<path d="M615.571 172L615.571 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="615.571" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">515</text>
+<path d="M738.429 172L738.429 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="738.429" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">516</text>
+<path d="M861.286 172L861.286 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="861.286" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">517</text>
+<path d="M984.143 172L984.143 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="984.143" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">518</text>
+<path d="M1107 172L1107 383" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="1107" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#4e6877" text-anchor="middle" letter-spacing="0">519</text>
+<text x="40" y="163" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#4e6877" text-anchor="start" letter-spacing="0">Measured depth (m)</text>
+<text x="40" y="206" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#153448" text-anchor="start" letter-spacing="0">Reference</text>
+<text x="40" y="229" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4e6877" text-anchor="start" letter-spacing="0">Synthetic picks</text>
+<rect x="247" y="190" width="245.714" height="47" rx="0" fill="#d9e3ea"/>
+<text x="369.857" y="221" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#203f51" text-anchor="middle" letter-spacing="0">U4</text>
+<rect x="492.714" y="190" width="199.643" height="47" rx="0" fill="#153448"/>
+<text x="592.536" y="221" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">U5</text>
+<rect x="692.357" y="190" width="414.643" height="47" rx="0" fill="#e8e2cf"/>
+<text x="899.679" y="221" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#203f51" text-anchor="middle" letter-spacing="0">U6</text>
+<path d="M492.714 186L492.714 241" stroke="#153448" stroke-width="2.5" fill="none"/>
+<path d="M692.357 186L692.357 241" stroke="#153448" stroke-width="2.5" fill="none"/>
+<text x="40" y="277" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#b74a24" text-anchor="start" letter-spacing="0">Second pass</text>
+<text x="40" y="300" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4e6877" text-anchor="start" letter-spacing="0">Both +1.75 m</text>
+<rect x="247" y="261" width="460.714" height="47" rx="0" fill="#d9e3ea"/>
+<text x="440.357" y="292" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#203f51" text-anchor="middle" letter-spacing="0">U4</text>
+<rect x="707.714" y="261" width="199.643" height="47" rx="0" fill="#b74a24"/>
+<text x="807.536" y="292" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">U5</text>
+<rect x="907.357" y="261" width="199.643" height="47" rx="0" fill="#e8e2cf"/>
+<text x="1007.18" y="292" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#203f51" text-anchor="middle" letter-spacing="0">U6</text>
+<path d="M707.714 257L707.714 312" stroke="#b74a24" stroke-width="2.5" fill="none"/>
+<path d="M907.357 257L907.357 312" stroke="#b74a24" stroke-width="2.5" fill="none"/>
+<text x="40" y="348" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#087d79" text-anchor="start" letter-spacing="0">After protection</text>
+<text x="40" y="371" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4e6877" text-anchor="start" letter-spacing="0">Both within ±0.50 m</text>
+<rect x="247" y="332" width="276.429" height="47" rx="0" fill="#d9e3ea"/>
+<text x="385.214" y="363" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#203f51" text-anchor="middle" letter-spacing="0">U4</text>
+<rect x="523.429" y="332" width="153.571" height="47" rx="0" fill="#087d79"/>
+<text x="600.214" y="363" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">U5</text>
+<rect x="677" y="332" width="430" height="47" rx="0" fill="#e8e2cf"/>
+<text x="892" y="363" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#203f51" text-anchor="middle" letter-spacing="0">U6</text>
+<path d="M523.429 328L523.429 383" stroke="#087d79" stroke-width="2.5" fill="none"/>
+<path d="M677 328L677 383" stroke="#087d79" stroke-width="2.5" fill="none"/>
+<path d="M492.714 181L492.714 390" stroke="#153448" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
+<path d="M692.357 181L692.357 390" stroke="#153448" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
+<path d="M492.714 246L703.714 246" stroke="#b74a24" stroke-width="1.9" fill="none"/>
+<path d="M699.7142857142858 242L707.7142857142858 246L699.7142857142858 250Z" fill="#b74a24"/>
+<path d="M692.357 317L903.357 317" stroke="#b74a24" stroke-width="1.9" fill="none"/>
+<path d="M899.3571428571429 313L907.3571428571429 317L899.3571428571429 321Z" fill="#b74a24"/>
+<path d="M40 404L1120 404" stroke="#cddadf" stroke-width="1" fill="none"/>
+<text x="40" y="445" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#4e6877" text-anchor="start" letter-spacing="0">Dashed lines mark the reference top and base.</text>
+<text x="1120" y="445" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#087d79" text-anchor="end" letter-spacing="0">0.125 m sample spacing   /   synthetic data</text>
+</svg>
