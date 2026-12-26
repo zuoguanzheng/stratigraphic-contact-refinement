@@ -1,6 +1,6 @@
 # Stratigraphic subdivision from well logs
 
-[Whole-well example](WHOLE_WELL.md) · [Tutorial](TUTORIAL.md) · [Inputs and outputs](USER_GUIDE.md) · [Paper to code](METHOD_MAP.md) · [MIT licence](LICENSE)
+[Whole-well example](WHOLE_WELL.md) · [Allocation and statistics](ALLOCATION.md) · [Tutorial](TUTORIAL.md) · [Inputs and outputs](USER_GUIDE.md) · [Paper to code](METHOD_MAP.md) · [MIT licence](LICENSE)
 
 **Follow a contact from a log response to a stratigraphic pick.** The examples show how moving one boundary changes the two adjoining intervals. Start with an eight-unit synthetic well or compare two depth choices on a single probability grid.
 
@@ -12,7 +12,7 @@ The reference top and base of U5 are at 514.000 and 515.625 m. The second pass p
 
 *Automated stratigraphic subdivision from multichannel well logs with order-preserving contact refinement*
 
-Guanzheng Zuo<sup>1,2</sup>, Chengwu Xu<sup>1,2,*</sup>, Hongyu Yu<sup>3</sup> and Zihan Cao<sup>1,2</sup>
+Guanzheng Zuo<sup>1,2</sup>, Chengwu Xu<sup>1,2,*</sup>, Hongyu Yu<sup>3</sup>, Hongyu Li<sup>1,2</sup> and Zihan Cao<sup>1,2</sup>
 
 1. State Key Laboratory of Continental Shale Oil, Unconventional Oil and Gas Research Institute, Northeast Petroleum University, Daqing 163318, China
 2. Unconventional Oil and Gas Research Institute, Northeast Petroleum University, Daqing 163318, China
@@ -33,6 +33,15 @@ python -I -B run.py whole-well | python -I -B -S check_whole_well.py
 ~~~
 
 Open `well.html` in a browser. Use the language button for English or Chinese. For Windows PowerShell 5.1 use the [explicit UTF-8 export](WHOLE_WELL.md#run-the-example). The independent check reads JSON from standard input and uses only the Python standard library.
+
+## Allocate adjustments across wells
+
+For Algorithm 2, use [the allocation guide](ALLOCATION.md) and the [development settings](workflow_settings.json). The new routines accept admissible candidates, locks and scores supplied by the caller. Check how a fixed quota differs from a cap, how two adjacent picks constrain one another, and how to pool and resample counts by physical well. No model training or field data are needed for the example. Install the numerical dependencies in requirements.txt first.
+
+~~~sh
+python -B allocation.py allocation_example.json
+python -B -m unittest -v test_allocation
+~~~
 
 ## Try it in under a minute
 
@@ -95,7 +104,7 @@ The forward pass uses pandas and PyTorch on one CPU thread. No GPU, optimiser, p
 
 ## What can be reproduced
 
-The software covers the placement logic, candidate construction, order checks, matching, thin-interval guard, a score-independent ranking procedure and two illustrative neural examples, including selective updates and interval reconstruction in one synthetic well. The real coefficients, fitting records, field logs, interpretations, per-site historical plans, bootstrap draws and multistage production workflow are absent. No command reconstructs the empirical tables or confidence intervals. The [method map](METHOD_MAP.md) explains what can be checked independently.
+The software covers the placement logic, candidate construction, order checks, matching, thin-interval guard, a score-independent ranking procedure and two illustrative neural examples, including selective updates and interval reconstruction in one synthetic well. The real coefficients, fitting records, field logs, interpretations, per-site historical plans, bootstrap draws and field-specific proposal generators are absent. No command reconstructs the empirical tables or confidence intervals. The [method map](METHOD_MAP.md) explains what can be checked independently.
 
 The [input guide](notes/features.md) describes the 40 network channels. The [contact feature specification](FEATURES.md) describes all 174 position-head inputs. The [forward walkthrough](FORWARD.md) explains the optional network example. The [provenance record](provenance.json) identifies the components used.
 

@@ -1,0 +1,31 @@
+{
+  "paths": {
+    "A": {"rows": 30, "cuts": [6, 12, 18]},
+    "B": {"rows": 25, "cuts": [4, 11, 16]}
+  },
+  "passes": [
+    {
+      "name": "fixed allocation",
+      "exact": 2,
+      "precision": 6,
+      "minimise_harm": true,
+      "candidates": [
+        {"id":"a1", "path":"A", "index":0, "from":6, "to":9, "utility":0.30, "harm":0.08},
+        {"id":"a2", "path":"A", "index":0, "from":6, "to":7, "utility":0.30, "harm":0.03},
+        {"id":"a3", "path":"A", "index":1, "from":12,"to":10,"utility":0.10, "harm":0.02},
+        {"id":"b1", "path":"B", "index":1, "from":11,"to":12,"utility":0.15, "harm":0.05}
+      ],
+      "groups": [{"ids":["a1","a2","a3"],"min":1,"max":1}]
+    },
+    {
+      "name":"positive utility only",
+      "cap": 2,
+      "locked": [["A",0]],
+      "candidates": [
+        {"id":"a4", "path":"A","index":0,"from":7,"to":8,"utility":0.8},
+        {"id":"a5", "path":"A","index":1,"from":12,"to":13,"utility":0.2},
+        {"id":"b2", "path":"B","index":1,"from":12,"to":10,"utility":-0.05}
+      ]
+    }
+  ]
+}

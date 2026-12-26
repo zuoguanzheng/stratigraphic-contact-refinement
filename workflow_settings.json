@@ -1,0 +1,284 @@
+{
+  "scope": "Development settings for the allocation logic. These are not default quotas for other collections of wells.",
+  "geometry": {
+    "window_radius_m": 0.5,
+    "strict_tolerance_m": 0.25,
+    "thin_length_strict_upper_m": 2,
+    "section_gap_m": 0.5,
+    "movement_gap_m": 0.1875,
+    "initial_search_radius_m": 2,
+    "extra_support_m": 0.5
+  },
+  "primary_weight_by_seed": {
+    "31": 0.5,
+    "32": 0.25,
+    "33": 0.25
+  },
+  "checkpoints": [
+    [
+      1,
+      "initial",
+      "Require positive change in half-metre window mass. Share the selected contacts across rules."
+    ],
+    [
+      2,
+      "basal anchors",
+      {
+        "max_anchor_distance_m": 0.125,
+        "input": 1,
+        "alternative_to": 3
+      }
+    ],
+    [
+      3,
+      "conditional basal",
+      {
+        "input": 1,
+        "fallback": 2
+      }
+    ],
+    [
+      4,
+      "reference profiles",
+      {
+        "input": 3,
+        "cap_per_path": 13,
+        "exclude_query_and_receiving_fold": true
+      }
+    ],
+    [
+      5,
+      "waveform depth",
+      {
+        "input": 3,
+        "reuse_sites_from": 4,
+        "positive_score": true,
+        "max_score_deficit": 0.02,
+        "min_cost_reduction_exclusive": 1e-12
+      }
+    ],
+    [
+      6,
+      "shared additions",
+      {
+        "min_median_increase_exclusive": 0.015
+      }
+    ],
+    [
+      7,
+      "paired shifts",
+      {
+        "max_loss_each": 0.025,
+        "max_pairs_per_path": 1
+      }
+    ],
+    [
+      8,
+      "one locked neighbour",
+      {
+        "min_score_margin_exclusive": 0.015
+      }
+    ],
+    [
+      9,
+      "reciprocal peers",
+      {
+        "max_distance_m": 0.5,
+        "max_peer_gap_m": 0.125,
+        "max_loss": 0.025,
+        "gamma_rank_coefficient": 0.02
+      }
+    ],
+    [
+      10,
+      "log families",
+      {
+        "min_families": 3,
+        "match_by": [
+          "seed",
+          "signed_shift"
+        ]
+      }
+    ],
+    [
+      11,
+      "partial reversal",
+      {
+        "tiers": 2,
+        "rank_weights": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "fraction_floor": 0.25
+      }
+    ],
+    [
+      12,
+      "corroborating contacts",
+      {
+        "max_peer_gap_m": 0.125,
+        "min_utility_seed31_exclusive": 0.015,
+        "max_median_loss": 0.1
+      }
+    ],
+    [
+      13,
+      "masked recovery",
+      {
+        "max_median_loss": 0.1,
+        "log_likelihood_margin": 0.1,
+        "min_for": 2,
+        "max_against": 1
+      }
+    ],
+    [
+      14,
+      "agreement",
+      {
+        "same_step": true,
+        "positive_utility": true,
+        "shared_cap_per_path_14_to_16": 13
+      }
+    ],
+    [
+      15,
+      "additional contacts",
+      {
+        "required_references": 5,
+        "min_gain_minus_loss_exclusive": 1e-12
+      }
+    ],
+    [
+      16,
+      "local basal correction",
+      {
+        "max_per_path": 1,
+        "radius_m": 3,
+        "min_identity": 0.5,
+        "min_identity_margin": 0.1,
+        "min_mass_gain": 0.05,
+        "max_mass_deficit": 0.02
+      }
+    ],
+    [
+      17,
+      "new allocation",
+      {
+        "exact": 304,
+        "precision": 6,
+        "relative_gap": 0
+      }
+    ],
+    [
+      18,
+      "matched additions",
+      {
+        "exact": 220,
+        "outside_baseline": 22,
+        "outside_anchor": 5,
+        "match_by": [
+          "fold",
+          "seed",
+          "unit",
+          "signed_shift"
+        ],
+        "minimise_harm": true
+      }
+    ],
+    [
+      19,
+      "further additions",
+      {
+        "exact": 304,
+        "carry": 524
+      }
+    ],
+    [
+      20,
+      "incoming group",
+      {
+        "exact": 304,
+        "max_origins": 1216,
+        "replacement_passes": 2,
+        "per_fold_fraction_floor": 0.125,
+        "keep_counts_by": [
+          "seed",
+          "signed_shift"
+        ]
+      }
+    ],
+    [
+      21,
+      "withdrawals",
+      {
+        "eligible_group": 20,
+        "strictly_positive_predicted_reversal_benefit": true
+      }
+    ],
+    [
+      22,
+      "residual allocation",
+      {
+        "exact": 180,
+        "seed_to_fold_totals": {
+          "31": [
+            28,
+            15,
+            17
+          ],
+          "32": [
+            25,
+            14,
+            21
+          ],
+          "33": [
+            27,
+            17,
+            16
+          ]
+        },
+        "weights": [
+          0.75,
+          0.25
+        ],
+        "max_shift_rows": 12
+      }
+    ],
+    [
+      23,
+      "positive utility",
+      {
+        "cap": 11,
+        "loss_weight": 2
+      }
+    ],
+    [
+      24,
+      "calibrated utility",
+      {
+        "cap": 11,
+        "loss_weight": 2
+      }
+    ],
+    [
+      25,
+      "observability adjustment",
+      {
+        "cap": 11,
+        "max_shift_rows": 12,
+        "half_support_rows": 16,
+        "loss_weight": 2,
+        "previous_weight": 0.5
+      }
+    ]
+  ],
+  "terminal_guard": {
+    "joint_tolerances_m": [
+      0.25,
+      0.5
+    ],
+    "pair_order": "consecutive forward contacts",
+    "resolve_collisions": "restore original rows"
+  }
+}

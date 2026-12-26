@@ -37,3 +37,7 @@ The exact examples need only a CPU and the Python standard library. The `forward
 Success returns exit status zero. The `test` and `well-check` commands send test summaries to stderr. The `well-report` command emits HTML. Other calculations emit JSON. A nonzero status indicates an invalid command, changed checkout, missing dependency, failed assertion or numerical mismatch. A list of unexpected or missing files can be diagnosed by comparing the folder to `manifest.json`. Check for local caches first. Restore a verified copy if a tracked file differs. Keep the environment and redirected output outside the checkout. Do not edit the manifest to clear a failure.
 
 If an optional import fails, check the interpreter and its installed packages with `python -I -B -m pip check`. For `forward` and the three whole-well commands, use the environment containing `requirements-forward.txt`. For mismatched results, record the command, package versions, operating system and first failing condition. Retain the original input files.
+
+## Separate command-line utilities
+
+The [allocation and inference guide](ALLOCATION.md) gives the input fields for allocation.py and paired_counts.py, including a minimal count table and a worked [two-path example](allocation_example.json). These scripts take explicit inputs independently of run.py. Use synthetic data to check installation. Real analyses require your own contact candidates or paired counts.

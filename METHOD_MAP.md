@@ -16,6 +16,10 @@
 | Section 6.2 | [Competition](competition.py) | The `demo` key `matching_example_6_1` retains its earlier name. It gives exact expectations when two predictions can compete for a match. The single-well example uses unique unit pairs. |
 | Section 6.3 | No cohort analysis | The synthetic cases do not assess transfer to new wells, calibration, selection bias or field performance. |
 
+## Allocation and paired counts
+
+[Algorithm 2 and the allocation guide](ALLOCATION.md) describe the dependencies of the 25 development checkpoints. The [settings](workflow_settings.json) give decision thresholds, group sizes, alternatives and caps. The separate [allocator](allocation.py) combines the three views at a contact, compares restricted and full window support, solves constrained selections on supplied candidate sets and computes the final utility. The caller supplies updated eligible alternatives, upstream scores and locks. The [paired counts utility](paired_counts.py) takes already frozen counts at one tolerance and keeps every seed for the same well together during resampling. The [unit tests](test_allocation.py) use only invented inputs. The historical models, field decisions and well-level data remain restricted.
+
 ## Comparing examples
 
 The irregular-grid `trace` and regular-grid `implementation` exercises use a one-third allocation. The shorter `forward` example and `sites` use an invented two-of-three quota. The new `whole-well` example has two separate branches. One forces five edits per rule. The other accepts at most two edits followed by at most one. The latter illustrates how a decision changes later choices and cannot serve as an equal-budget comparison with the first branch.
